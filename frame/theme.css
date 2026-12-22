@@ -59,8 +59,49 @@ a, .nav li a:hover, .nav li.active a, .nav li:hover a { color: var(--ga-accent);
 	box-shadow: none;
 }
 
-/* Overall statistics tiles, with the theme's state colors as their accents */
-#overall li div, .wrap-general .grid-module {
+/* Grouped reports use fixed-height rows. Let the grid supply the spacing
+ * so each card stays inside its row and scrolls with its group. */
+#overall {
+	--overall-text: var(--ga-fg);
+	--overall-muted: var(--ga-muted);
+	--overall-border: var(--ga-border);
+	--overall-controls: var(--ga-panel-2);
+	--overall-accent-neutral: var(--ui-neutral-line, #cbd5e1);
+	--overall-accent-total: var(--ga-fg);
+	--overall-accent-valid: var(--ui-success, #229f75);
+	--overall-accent-visitors: var(--ui-info, #3b82f6);
+	--overall-accent-failed: var(--ui-danger, #ff303e);
+	--comparison-color: var(--ga-accent);
+	--comparison-positive: var(--ui-success-text, #13783c);
+	--comparison-negative: var(--ui-danger-text, #bd2828);
+}
+#overall .overall-groups { margin-top: var(--ga-gap); }
+#overall .overall-groups, #overall .overall-group, #overall .overall-cards {
+	gap: var(--ga-gap);
+}
+#overall .overall-cards {
+	grid-auto-columns: calc((100% + var(--ga-gap)) / var(--visible-columns) - var(--ga-gap));
+}
+#overall .overall-card, #overall .overall-rail, #comparison-window {
+	border-radius: var(--ga-radius);
+}
+/* Center totals without displacing the chart row in comparison mode. */
+#overall.overall-totals .overall-card {
+	grid-template-rows: 18px auto auto;
+	align-content: center;
+}
+#overall.overall-totals .overall-card-total { font-size: clamp(18px, 13cqi, 25px); }
+#overall .overall-card, #comparison-window [aria-checked="true"] {
+	background: var(--ga-panel);
+}
+#overall .overall-rail button[aria-disabled="false"]:hover, #comparison-window button:hover {
+	color: var(--ga-accent);
+	background: var(--ga-accent-soft);
+}
+#overall .comparison-marker-previous, #overall .comparison-live { fill: var(--ga-panel); }
+
+/* Earlier reports lay out individual tiles without a scrolling grid. */
+#overall li > div:not(.overall-card), .wrap-general .grid-module {
 	margin-top: var(--ga-gap);
 	padding: calc(var(--ga-gap) * 2);
 	background: var(--ga-panel);
@@ -69,7 +110,7 @@ a, .nav li a:hover, .nav li.active a, .nav li:hover a { color: var(--ga-accent);
 	border-radius: var(--ga-radius);
 	box-shadow: none;
 }
-#overall li span:first-of-type, .wrap-general .col-title {
+#overall li > div:not(.overall-card) > span:first-of-type, .wrap-general .col-title {
 	color: var(--ga-muted);
 	text-shadow: none;
 }
