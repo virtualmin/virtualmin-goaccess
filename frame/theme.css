@@ -241,7 +241,9 @@ a, .nav li a:hover, .nav li.active a, .nav li:hover a { color: var(--ga-accent);
 .btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active,
 .btn-default:active:hover, .btn-default:active:focus, .btn-default.active:hover,
 .open > .dropdown-toggle.btn-default, .open > .dropdown-toggle.btn-default:hover,
-.open > .dropdown-toggle.btn-default:focus {
+.open > .dropdown-toggle.btn-default:focus,
+nav.active:has(.toggle-panel) .nav-bars,
+nav.active:not(:has(.toggle-panel)) .nav-gears {
 	color: var(--ga-accent);
 	background-color: var(--ga-accent-soft);
 	border-color: var(--ga-accent);
@@ -275,7 +277,7 @@ a, .nav li a:hover, .nav li.active a, .nav li:hover a { color: var(--ga-accent);
 	border-color: var(--ga-border);
 	opacity: 0.5;
 }
-.dropdown-menu {
+.dropdown-menu, nav .nav-list {
 	background-color: var(--ga-panel);
 	border: 1px solid var(--ga-border);
 	border-radius: var(--ga-radius);
@@ -310,28 +312,42 @@ h3 .fa, .dropdown-header .fa { margin-right: 4px; }
 }
 .btn-sm.dropdown-toggle { padding-right: 10px; }
 
-/* Replace the left navigation strip with top-right buttons and a menu
- * that slides in from the right. */
-nav {
-	background: var(--ga-panel-2);
-	max-width: 100%;
+/* GoAccess shares one list between the settings and panel buttons.
+ * Align its right edge with the button that opened it. */
+nav, nav.active {
+	--ga-gears-right: calc(var(--ga-nav-size) + var(--ga-gap) * 2);
+	--ga-menu-top: calc(var(--ga-gap) + var(--ga-nav-size) + 2px);
+	--ga-menu-right: var(--ga-gears-right);
+	top: var(--ga-menu-top);
 	left: auto;
-	right: -100%;
-	border-left: 1px solid var(--ga-border);
-	border-right: 0;
-	transition: right .2s;
+	right: var(--ga-menu-right);
+	width: 260px;
+	max-width: calc(100% - var(--ga-menu-right) - var(--ga-gap));
+	height: auto;
+	background: none;
+	border: 0;
+	overflow: visible;
+	opacity: 1;
+	transition: none;
+	z-index: 1001;
 }
+nav:has(.toggle-panel) {
+	--ga-menu-right: var(--ga-gap);
+	width: 300px;
+}
+nav .nav-list {
+	display: none;
+	position: static;
+	max-height: calc(100vh - var(--ga-menu-top) - var(--ga-gap));
+	overflow-y: auto;
+	padding: 5px 0;
+}
+nav.active .nav-list { display: block; }
 /* Keep navigation available at every width. Hide the duplicate mobile
  * button and the attribution link, which the sandbox blocks from opening. */
 nav.hidden-xs, nav.hidden-sm { display: block !important; }
 .nav-minibars, nav .powered { display: none !important; }
 html:not(.dark) nav { box-shadow: none; }
-nav.active {
-	left: auto;
-	right: 0;
-	opacity: 1;
-	box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12);
-}
 /* Let the vertical layout fill the frame at every screen width. */
 .container { width: auto; }
 .container-fluid { margin-left: auto; }
@@ -370,7 +386,12 @@ nav .nav-bars, nav .nav-gears {
 	background: var(--ga-panel-2);
 	transition: opacity .2s;
 }
-nav .nav-gears { right: calc(var(--ga-nav-size) + var(--ga-gap) * 2); }
+nav .nav-gears { right: var(--ga-gears-right); }
+/* Keep both controls available while either dropdown is open. */
+nav .nav-gears, nav.active .nav-bars, nav.active .nav-gears {
+	visibility: visible;
+	opacity: 1;
+}
 nav .nav-ws-status {
 	top: calc(8px + var(--ga-gap));
 	right: calc(64px + var(--ga-gap) * 3);
@@ -395,21 +416,46 @@ nav .nav-ws-status {
 nav .nav-bars, nav .nav-gears { color: var(--ga-muted); }
 nav .nav-bars:hover, nav .nav-gears:hover, nav header a:hover { color: var(--ga-fg); }
 nav header a { color: var(--ga-fg); }
-nav h3 { color: var(--ga-fg) !important; }
-nav li a { color: var(--ga-muted); }
-nav li:hover a, nav li.active a {
-	border-color: var(--ga-accent);
+nav ul { margin: 0; }
+nav h3, nav .dropdown-header {
+	margin: 0;
+	padding: 3px 20px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.43;
+	color: var(--ga-accent) !important;
+}
+nav ul + h3 { margin-top: 5px; }
+nav:not(:has(.toggle-panel)) li a, nav .dropdown-header { white-space: normal; }
+nav.active li a {
+	padding: 3px 20px;
+	max-width: 100%;
+	font-size: 14px;
+	text-transform: none;
+	border: 0;
+	color: var(--ga-fg);
+}
+nav.active li:hover a, nav.active li.active a {
+	background: transparent;
 	color: var(--ga-accent);
 }
+nav .nav-list li:has(.toggle-panel) { display: flex; align-items: center; }
+nav .nav-list li:has(.toggle-panel) a { flex: 1; min-width: 0; padding-right: 0; }
+nav .nav-list li:not(:first-child) .drag-handle + a { padding-left: 0; }
+nav .nav-list li .drag-handle {
+	margin: 0;
+	padding: 3px 10px;
+	color: var(--ga-muted);
+}
+nav .nav-list li .toggle-panel { position: static; padding: 3px 10px; }
 nav li .toggle-panel i { color: var(--ga-muted); }
 nav li .toggle-panel.active i { color: var(--ga-accent); }
-.nav-list li .drag-handle { color: var(--ga-muted); }
 .nav-list li .drag-handle:hover { color: var(--ga-fg); }
 .nav-list li.drag-over {
 	border-top-color: var(--ui-success, #4caf50);
 	background-color: var(--ui-success-soft, rgba(76, 175, 80, 0.1));
 }
-.clickable:hover, .expandable > td:hover, nav li:hover { background: var(--ga-accent-soft); }
+.clickable:hover, .expandable > td:hover, nav li:has(a):hover { background: var(--ga-accent-soft); }
 
 /* Hide GoAccess's theme choice because the report follows Webmin's theme. */
 nav .nav-list h3:has(+ ul li a[class^="theme-"]),

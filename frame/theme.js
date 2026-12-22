@@ -67,6 +67,17 @@
 		apply(event.data);
 	});
 
+	// GoAccess toggles the same list for both buttons. Close it before
+	// the other button's handler runs so one click switches menus.
+	document.addEventListener('click', function (event) {
+		var button = event.target.closest('nav.active .nav-bars, nav.active .nav-gears');
+		if (!button) return;
+		var nav = button.closest('nav');
+		if (button.classList.contains('nav-bars') !== !!nav.querySelector('.toggle-panel')) {
+			nav.classList.remove('active');
+		}
+	}, true);
+
 	// fitTooltip(tooltip) keeps a visible tooltip inside the frame edges.
 	function fitTooltip(tooltip) {
 		// Missing or hidden tooltips have no visible edges to adjust.
