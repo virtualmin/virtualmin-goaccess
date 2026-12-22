@@ -34,6 +34,18 @@ code, kbd, pre, samp {
 }
 h1, hgroup h2, :is(article, div.wrap-panel) h2 { color: var(--ga-fg); }
 h1, h3, hgroup h2, :is(article, div.wrap-panel) h2 { letter-spacing: 0; }
+/* GoAccess uses h4/h5 in older reports and h2 inside hgroup in newer ones. */
+.wrap-general > .gheader, .panel-header .gheader, hgroup h2.gheader {
+	font-size: 16px;
+	font-weight: 400;
+	letter-spacing: -.015em;
+	text-transform: none;
+}
+.panel-header .gheader small, hgroup small {
+	font-size: 12px;
+	letter-spacing: normal;
+	text-transform: none;
+}
 /* Hide the duplicate title and update time; the parent page shows them.
  * Report menu buttons remain available separately. */
 #last-updated, .page-header h4:has(.last-updated) { display: none !important; }
@@ -136,6 +148,24 @@ a, .nav li a:hover, .nav li.active a, .nav li:hover a { color: var(--ga-accent);
 	border-radius: var(--ga-radius);
 	box-shadow: none;
 }
+
+/* Keep the options button beside the heading without covering long titles. */
+.wrap-panel .panel-header, article header {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--ga-gap);
+	margin-bottom: var(--ga-gap);
+}
+.wrap-panel .panel-header::before, .wrap-panel .panel-header::after { content: none; }
+.wrap-panel .panel-plot-wrap { position: static; }
+.wrap-panel .panel-header .gheader, article header hgroup {
+	margin: 0;
+	width: auto;
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.wrap-panel .panel-header .gheader, article header h2 { line-height: 1.25; }
 
 /* Separate table rows and summaries with the theme's borders and tints. */
 .table > thead > tr > th, .table > tbody > tr > td, .table > tbody > tr > th,
@@ -349,15 +379,19 @@ nav .nav-ws-status {
 #overall, .wrap-general { margin-top: var(--ga-gap); }
 #overall hgroup, .wrap-general > .gheader {
 	margin: 0;
+	/* Leave space for the two fixed menu buttons, even when the date wraps. */
+	padding-right: calc(var(--ga-nav-size) * 2 + var(--ga-gap) * 2);
 	min-height: var(--ga-nav-size);
 	line-height: var(--ga-nav-size);
 }
+#overall hgroup { gap: 0 var(--ga-gap); }
 #overall hgroup h2, #overall hgroup p { margin: 0; line-height: inherit; }
-/* Reserve room for both buttons, including in the compact heading. */
-#overall hgroup p, .wrap-general > .gheader .pull-right,
-.wrap-general > h5.gheader {
-	padding-right: calc(var(--ga-nav-size) * 2 + var(--ga-gap) * 2);
+#overall hgroup p, .wrap-general > .gheader .pull-right {
+	font-size: 14px;
+	letter-spacing: normal;
+	text-transform: none;
 }
+.wrap-general > h5.gheader { white-space: normal; }
 nav .nav-bars, nav .nav-gears { color: var(--ga-muted); }
 nav .nav-bars:hover, nav .nav-gears:hover, nav header a:hover { color: var(--ga-fg); }
 nav header a { color: var(--ga-fg); }

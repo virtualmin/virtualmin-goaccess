@@ -26,10 +26,14 @@ print &ui_page_start({ 'id' => 'goaccess-view', 'class' => 'goaccess' });
 # Keep summary text at the page's font size, align its actions with the title
 # and let them wrap on narrow screens. Show a spinner while the frame loads.
 print &ui_tag('style',
-	      '.goaccess .ui_card_desc, .goaccess .ui_card_foot { font-size: inherit; } '.
-	      '.goaccess .ui_card_head { align-items: center; padding-right: 7px; } '.
-	      '.goaccess .ui_card_actions { margin-bottom: 0; flex-wrap: wrap; max-width: 100%; } '.
-	      '.goaccess .goaccess-frame-box { position: relative; } '.
+	      '#goaccess-view .ui_card_desc, #goaccess-view .ui_card_foot { font-size: inherit; } '.
+	      '#goaccess-view .ui_card_head { align-items: center; padding: var(--ui-gap); } '.
+	      '#goaccess-view .ui_card_title { font-size: 16px; font-weight: 400; letter-spacing: -.015em; } '.
+	      '#goaccess-view .ui_card_desc { margin-bottom: 0; } '.
+	      '#goaccess-view .ui_card_actions { margin: 0; flex-wrap: wrap; max-width: 100%; } '.
+	      '#goaccess-view .ui_card_foot { padding-inline: var(--ui-gap); } '.
+	      '#goaccess-view .ui_card_head + .ui_card_body, #goaccess-view .ui_card_flush { padding: 0; } '.
+	      '.goaccess .goaccess-frame-box { position: relative; border-radius: inherit; overflow: hidden; } '.
 	      '.goaccess .goaccess-frame-loading { position: absolute; inset: 0; display: flex; '.
 	      'justify-content: center; align-items: flex-start; padding-top: 24px; pointer-events: none; } '.
 	      '.goaccess .goaccess-frame-loading .ui_progress_ring_bar { color: var(--ui-accent); }');
