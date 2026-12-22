@@ -1,3 +1,9 @@
+#### Version 1.2.0
+* Fix the report settings and panel list to open as dropdown menus
+* Fix unreadable labels and clipped cards in grouped report summaries
+* Fix heading sizes and spacing in reports so long titles wrap beside the panel options
+* Fix to increase the default time limit for report generation from 5 to 30 minutes
+
 #### Version 1.1.0
 * Add module settings for GeoIP2 Country, City and ASN databases
 * Add a link from reports to the website's access-log search
